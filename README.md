@@ -51,8 +51,9 @@ and Hermes already installed.
 
 ## Install
 
-Download the latest `OS1.app.zip` from the GitHub Releases page,
-unzip it, drag `OS1.app` into `/Applications`, and launch.
+Download the latest `Orgo Desktop.app.zip` from the
+[GitHub Releases page](https://github.com/nickvasilescu/orgo-desktop/releases),
+unzip it, drag `Orgo Desktop.app` into `/Applications`, and launch.
 
 The build is universal (Apple Silicon + Intel) and ad-hoc signed.
 On first launch macOS may say it can't verify the developer — right-click
@@ -85,82 +86,28 @@ host, optional user/port, optional Hermes profile.
 ./scripts/build-macos-app.sh
 ```
 
-The bundle lands at `dist/OS1.app`.
+The bundle lands at `dist/Orgo Desktop.app`.
 
 ```sh
 swift test
 ```
 
+The packaging script signs ad-hoc with an explicit designated
+requirement for `ai.orgo.desktop`, which gives macOS a stable local
+app identity so privacy grants survive rebuilds. For a stronger
+certificate-backed identity, set `OS1_CODESIGN_IDENTITY` /
+`HERMES_CODESIGN_IDENTITY`, or set `OS1_AUTO_CODESIGN=1` to use the
+first available `Apple Development` identity.
+
 ## Realtime voice mode
 
-OS1 includes a minimal WebRTC voice mode using OpenAI Realtime calls
-with `gpt-realtime-2`. The app starts a loopback session endpoint when
-the boot animation finishes. The bottom-left **Voice** row toggles the
-live voice connection on or off; there is no separate voice control
-panel.
-
-The browser surface in the app sends raw SDP to `POST /session`. The
-Swift endpoint keeps `OPENAI_API_KEY` server-side, forwards the SDP to
-`https://api.openai.com/v1/realtime/calls`, and uses multipart
-`FormData` fields named `sdp` and `session`.
-
-Run from source:
-
-```sh
-OPENAI_API_KEY="sk-..." swift run OS1
-```
-
-Run the packaged app from a shell so the environment variable is
-available to the bundle:
-
-```sh
-./scripts/build-macos-app.sh
-OPENAI_API_KEY="sk-..." ./dist/OS1.app/Contents/MacOS/OS1
-```
-
-The packaging script signs ad-hoc with an explicit designated
-requirement for `com.elementsoftware.os1`, which gives macOS a stable
-local app identity so privacy grants such as microphone access can
-survive rebuilds. For a stronger certificate-backed identity, set
-`OS1_CODESIGN_IDENTITY` / `HERMES_CODESIGN_IDENTITY`, or set
-`OS1_AUTO_CODESIGN=1` to use the first available `Apple Development`
-identity.
-
-After the boot animation completes, the hidden WebRTC view requests
-microphone access, opens the `oai-events` data channel, registers a sample
-`check_calendar(date, time)` function with `session.update`, and asks
-the model to greet with `hello, can you hear me?`.
-
-The same voice session also exposes Orgo MCP tools to the model as
-Realtime function tools. OS1 starts the MCP server locally, reads tools
-with `tools/list`, registers them with `session.update`, and forwards
-model tool calls back to `tools/call`; Orgo credentials stay in the
-Swift app and are never sent to the browser or model. By default the
-Realtime voice bridge enables the full local Orgo MCP toolset
-(`core,admin,screen,shell,files`), uses the saved Orgo API key in OS1
-or `ORGO_API_KEY` if no key is saved, and passes the active Orgo
-connection's computer ID as `ORGO_DEFAULT_COMPUTER_ID`.
-
-Voice mode prefers Nick's local TypeScript Orgo MCP build when present:
-
-```sh
-node /Users/nickvasilescu/Downloads/Orgo_MCP/dist/index.js
-```
-
-If that file is missing, it falls back to `npx -y @orgo-ai/mcp`. You
-can override the bridge with:
-
-```sh
-OS1_ORGO_MCP_JS_PATH="/absolute/path/to/dist/index.js"
-OS1_ORGO_MCP_PACKAGE="@orgo-ai/mcp"
-OS1_REALTIME_ORGO_TOOLSETS="core,screen,files"
-OS1_REALTIME_ORGO_DISABLED_TOOLS="orgo_upload_file"
-OS1_REALTIME_ORGO_READ_ONLY="true"
-```
-
-The default voice surface exposes `core,screen,files` and disables file
-upload; `shell` and `admin` are opt-in through
-`OS1_REALTIME_ORGO_TOOLSETS`.
+**Disabled in Orgo Desktop.** Upstream OS1 includes a minimal WebRTC
+voice mode wired to OpenAI Realtime; that surface has been stripped
+from this fork because its WKWebView + WebRTC stack accumulated
+multi-GB of RSS over long-running sessions. The runtime overlay, the
+sidebar mic toggle, and the Cmd-Shift-V menu command are all removed.
+If you want voice mode, use [upstream OS1](https://github.com/nickvasilescu/OS-1)
+directly.
 
 Live integration tests (skipped by default) hit a real cloud computer:
 
@@ -193,25 +140,26 @@ with the VM by hand.
 
 ## Acknowledgements
 
-OS1 builds on two layers of generous prior work:
+Orgo Desktop builds on three layers of generous prior work:
 
 - The original native macOS application code is forked from
   [dodo-reach/hermes-desktop](https://github.com/dodo-reach/hermes-desktop),
-  the SSH-first companion for the Hermes Agent. The conventions, panels,
-  discovery model, and most of the SSH-side code are that author's
-  design.
+  the SSH-first companion for the Hermes Agent. The conventions,
+  panels, discovery model, and most of the SSH-side code are that
+  author's design.
 - The cloud-computer transport, websocket terminal, agent auto-install,
-  and connection picker were added on top to make OS1 work directly
-  with Orgo VMs.
-
-The visual design language (coral on cream, DM Sans, OS¹ wordmark) is
-the **Element Software** product theme — see [`OS-1`](https://github.com/nickvasilescu/OS-1)
-for the canonical palette and motion vocabulary that this app borrows.
+  and connection picker were added on top in the upstream OS1 fork to
+  make the app work directly with Orgo VMs.
+- The motion vocabulary, boot animation, and DM Sans typography are
+  borrowed from the [`OS-1`](https://github.com/nickvasilescu/OS-1)
+  webapp's StartScene; only the palette (coral-on-cream → industrial
+  charcoal-on-paper-white) and the brand lockup have been rewritten
+  for Orgo Desktop.
 
 License: [MIT](LICENSE). All upstream copyrights are preserved.
 
 ## Status
 
-This is an early build. Translation polish, GitHub Pages site, and
+Early build. Translation polish, GitHub Pages site, and
 signing/notarization are still in progress. Open issues in this repo
 for bugs and feature requests.
