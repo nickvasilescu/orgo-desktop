@@ -51,9 +51,11 @@ and Hermes already installed.
 
 ## Install
 
-Download the latest `Orgo Desktop.app.zip` from the
-[GitHub Releases page](https://github.com/nickvasilescu/orgo-desktop/releases),
-unzip it, drag `Orgo Desktop.app` into `/Applications`, and launch.
+Download the latest `Orgo.Desktop.app.zip` from the
+[GitHub Releases page](https://github.com/nickvasilescu/orgo-desktop/releases)
+(GitHub renders spaces in release-asset filenames as dots — the bundle
+inside still extracts as `Orgo Desktop.app`). Unzip it, drag
+`Orgo Desktop.app` into `/Applications`, and launch.
 
 The build is universal (Apple Silicon + Intel) and ad-hoc signed.
 On first launch macOS may say it can't verify the developer — right-click
