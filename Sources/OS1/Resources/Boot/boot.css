@@ -1,18 +1,18 @@
-/* Verbatim port of OS-1 webapp's shell + StartScene chrome
-   (~/Downloads/OS-1, src/styles/main.css). Cream gradient backdrop,
-   coral viewport at 1.85:1 aspect, dual shelf shadows, and the
-   top-left Element Software brand lockup are byte-for-byte the
-   originals so the boot looks identical to the webapp's title card. */
+/* Orgo Desktop boot chrome. Layout and animation timing are the
+   verbatim StartScene port from the OS-1 webapp; only the palette has
+   been re-skinned from coral-on-cream to charcoal-on-paper-white. The
+   brand lockup, viewport aspect (1.85:1), and dual shelf shadows are
+   preserved so the silhouette stays familiar. */
 
 :root {
-  /* From OS-1 src/styles/main.css */
-  --color-coral-600: #a84832;
-  --color-coral-500: #c1553d;
-  --color-coral-400: #d87660;
-  --color-coral-300: #e6ad86;
-  --bg-cream: #d9c9ad;
-  --bg-beige: #cfc0a6;
-  --coral-viewport: #c65a43;
+  /* Orgo Desktop palette — matches OS1Palette.standard token values. */
+  --color-coral-600: #0a0a0a;  /* deepest charcoal */
+  --color-coral-500: #222222;
+  --color-coral-400: #2e2e2e;
+  --color-coral-300: #454545;
+  --bg-cream: #f4f2ee;         /* paper-white */
+  --bg-beige: #e8e5df;
+  --coral-viewport: #1a1a1a;   /* charcoal hero */
 
   --text-primary: rgba(255, 255, 255, 0.95);
   --text-secondary: rgba(255, 255, 255, 0.7);
@@ -44,8 +44,8 @@ body {
   justify-content: center;
 }
 
-/* OS1 Shell — vertical cream gradient with a brighter band across
-   the middle (mirrors the studio-light look of the original). */
+/* Orgo Desktop shell — vertical paper-white gradient with a subtle
+   brighter band across the middle (studio-light look on paper). */
 .os1-shell {
   position: absolute;
   top: 0;
@@ -54,21 +54,21 @@ body {
   height: 100%;
   background: linear-gradient(
     to bottom,
-    #d4bc9a 0%,
-    #d4bc9a 35%,
-    #e8dcc8 45%,
-    #efe5d5 50%,
-    #e8dcc8 55%,
-    #d4bc9a 65%,
-    #d4bc9a 100%
+    #e8e5df 0%,
+    #e8e5df 35%,
+    #f0eee9 45%,
+    #f4f2ee 50%,
+    #f0eee9 55%,
+    #e8e5df 65%,
+    #e8e5df 100%
   );
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Primary shelf shadow — sells the illusion that the coral viewport
-   is sitting on a warm-cream surface. */
+/* Primary shelf shadow — sells the illusion that the charcoal viewport
+   is sitting on a paper-white surface. Neutral black-gray, not warm. */
 .os1-shell::before {
   content: '';
   position: absolute;
@@ -78,8 +78,8 @@ body {
   height: 75px;
   background: linear-gradient(
     to bottom,
-    rgba(90, 70, 50, 0.5) 0%,
-    rgba(100, 80, 60, 0.25) 40%,
+    rgba(40, 40, 40, 0.45) 0%,
+    rgba(60, 60, 60, 0.22) 40%,
     transparent 100%
   );
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 60%, transparent 95%);
@@ -99,8 +99,8 @@ body {
   height: 55px;
   background: linear-gradient(
     to bottom,
-    rgba(80, 60, 40, 0.35) 0%,
-    rgba(90, 70, 50, 0.15) 50%,
+    rgba(30, 30, 30, 0.32) 0%,
+    rgba(50, 50, 50, 0.13) 50%,
     transparent 100%
   );
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 55%, transparent 90%);
@@ -178,21 +178,11 @@ body {
 .brand-name {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 18px;
-  font-style: italic;
   line-height: 0.95;
   white-space: nowrap;
 }
 
-.brand-name .brand-element { font-weight: 800; }
-.brand-name .brand-software { font-weight: 400; }
-.brand-name sup {
-  position: relative;
-  top: -0.35em;
-  margin-left: 1px;
-  font-size: 0.38em;
-  font-style: normal;
-  font-weight: 700;
-}
+.brand-name .brand-element { font-weight: 700; }
 
 .brand-descriptor {
   display: flex;

@@ -16,9 +16,9 @@ struct BootAnimationView: View {
     var body: some View {
         BootWebView(onFinished: onFinished)
             .ignoresSafeArea()
-            // Fallback if the WebView fails to paint — matches the
-            // top/bottom band of the OS-1 cream gradient (#d4bc9a).
-            .background(Color(red: 0xd4/255.0, green: 0xbc/255.0, blue: 0x9a/255.0))
+            // Fallback if the WebView fails to paint — paper-white,
+            // matches the industrial palette's bgCream token.
+            .background(Color(hex: 0xF4F2EE))
     }
 }
 

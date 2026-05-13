@@ -194,7 +194,7 @@ struct OverviewView: View {
                             ForEach(overview.availableProfiles) { profile in
                                 HermesBadge(
                                     text: profile.name,
-                                    tint: profile.name == overview.activeProfile.name ? .accentColor : .secondary
+                                    tint: profile.name == overview.activeProfile.name ? .os1OnCreamPrimary : .secondary
                                 )
                             }
                         }
@@ -220,7 +220,7 @@ struct OverviewView: View {
                 HStack(alignment: .center, spacing: 12) {
                     HermesBadge(
                         text: summaryTitle,
-                        tint: readyCount == statusItems.count ? .green : .orange
+                        tint: readyCount == statusItems.count ? .os1Success : .os1Warning
                     )
 
                     Text(summaryDetail)
@@ -312,7 +312,7 @@ struct OverviewView: View {
 
                         Spacer(minLength: 12)
 
-                        HermesBadge(text: sessionStore.kind.displayName, tint: .accentColor)
+                        HermesBadge(text: sessionStore.kind.displayName, tint: .os1OnCreamPrimary)
                     }
 
                     VStack(alignment: .leading, spacing: 14) {
@@ -394,7 +394,7 @@ struct OverviewView: View {
 
                     Spacer(minLength: 12)
 
-                    HermesBadge(text: "Host-wide", tint: .accentColor)
+                    HermesBadge(text: "Host-wide", tint: .os1OnCreamPrimary)
                 }
 
                 HermesLabeledValue(
@@ -407,19 +407,19 @@ struct OverviewView: View {
                 HStack(spacing: 10) {
                     HermesBadge(
                         text: overview.kanban?.hasHermesCLI == true ? "CLI ready" : "CLI missing",
-                        tint: overview.kanban?.hasHermesCLI == true ? .green : .orange
+                        tint: overview.kanban?.hasHermesCLI == true ? .os1Success : .os1Warning
                     )
 
                     HermesBadge(
                         text: overview.kanban?.hasKanbanModule == true ? "Module ready" : "Module fallback",
-                        tint: overview.kanban?.hasKanbanModule == true ? .green : .secondary
+                        tint: overview.kanban?.hasKanbanModule == true ? .os1Success : .secondary
                     )
 
                     if let dispatcher = overview.kanban?.dispatcher,
                        let running = dispatcher.running {
                         HermesBadge(
                             text: running ? "Dispatcher active" : "Dispatcher inactive",
-                            tint: running ? .green : .orange
+                            tint: running ? .os1Success : .os1Warning
                         )
                     }
                 }

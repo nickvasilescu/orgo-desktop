@@ -4,7 +4,7 @@ struct OS1Commands: Commands {
     @ObservedObject var appState: AppState
 
     var body: some Commands {
-        CommandMenu(L10n.string("Hermes")) {
+        CommandMenu(L10n.string("Orgo")) {
             Button(L10n.string("New Host")) {
                 appState.requestNewConnectionEditorFromCommand()
             }
@@ -21,13 +21,6 @@ struct OS1Commands: Commands {
             }
             .keyboardShortcut("t", modifiers: [.command, .option])
             .disabled(appState.activeConnection == nil)
-
-            Divider()
-
-            Button(L10n.string("Toggle Voice Mode")) {
-                appState.toggleRealtimeVoiceMode()
-            }
-            .keyboardShortcut("v", modifiers: [.command, .shift])
 
             Divider()
 

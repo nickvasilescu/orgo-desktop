@@ -111,7 +111,7 @@ struct KnowledgeBaseView: View {
             }
 
             if appState.knowledgeSkillInstalled {
-                HermesBadge(text: "Skill installed", tint: .accentColor, systemImage: "checkmark.seal.fill")
+                HermesBadge(text: "Skill installed", tint: .os1OnCreamPrimary, systemImage: "checkmark.seal.fill")
             } else {
                 HermesBadge(text: "Skill missing", tint: .secondary, systemImage: "exclamationmark.triangle")
             }

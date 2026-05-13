@@ -25,18 +25,20 @@ func run() throws {
     canvas.fill()
 
     let outerShadow = NSShadow()
-    outerShadow.shadowColor = NSColor(calibratedWhite: 0.0, alpha: 0.24)
+    outerShadow.shadowColor = NSColor(calibratedWhite: 0.0, alpha: 0.28)
     outerShadow.shadowBlurRadius = 42
     outerShadow.shadowOffset = NSSize(width: 0, height: -20)
     outerShadow.set()
 
+    // Orgo Desktop — charcoal-to-graphite gradient, lit from
+    // upper-left (130°), evoking brushed metal.
     let iconRect = canvas.insetBy(dx: 76, dy: 76)
     let iconPath = NSBezierPath(roundedRect: iconRect, xRadius: 238, yRadius: 238)
     let backgroundGradient = NSGradient(
         colorsAndLocations:
-            (NSColor(calibratedRed: 0.08, green: 0.16, blue: 0.24, alpha: 1.0), 0.0),
-            (NSColor(calibratedRed: 0.12, green: 0.33, blue: 0.46, alpha: 1.0), 0.55),
-            (NSColor(calibratedRed: 0.20, green: 0.48, blue: 0.61, alpha: 1.0), 1.0)
+            (NSColor(calibratedRed: 0.04, green: 0.04, blue: 0.04, alpha: 1.0), 0.0),
+            (NSColor(calibratedRed: 0.10, green: 0.10, blue: 0.10, alpha: 1.0), 0.55),
+            (NSColor(calibratedRed: 0.23, green: 0.23, blue: 0.23, alpha: 1.0), 1.0)
     )!
     backgroundGradient.draw(in: iconPath, angle: 130)
 
@@ -65,7 +67,9 @@ func run() throws {
     panelPath.lineWidth = 8
     panelPath.stroke()
 
-    let monogramColor = NSColor(calibratedRed: 0.97, green: 0.94, blue: 0.88, alpha: 1.0)
+    // Paper-white monogram (~#F4F2EE) — matches the app's bg-cream
+    // industrial token.
+    let monogramColor = NSColor(calibratedRed: 0.957, green: 0.949, blue: 0.933, alpha: 1.0)
 
     func roundedBar(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat, radius: CGFloat) -> NSBezierPath {
         NSBezierPath(
@@ -95,12 +99,15 @@ func run() throws {
     )
     crossbar.fill()
 
+    // Prompt rect — paper-white pill with charcoal ink. Reads as a
+    // clean developer-console prompt against the dark monogram.
     let promptRect = NSRect(x: canvas.midX - 32, y: canvas.midY - 18, width: 124, height: 36)
     let promptPath = NSBezierPath(roundedRect: promptRect, xRadius: 18, yRadius: 18)
-    NSColor(calibratedRed: 0.31, green: 0.91, blue: 0.82, alpha: 1.0).setFill()
+    NSColor(calibratedRed: 0.957, green: 0.949, blue: 0.933, alpha: 1.0).setFill()
     promptPath.fill()
 
-    let inkColor = NSColor(calibratedRed: 0.05, green: 0.18, blue: 0.22, alpha: 1.0)
+    // Charcoal ink for the prompt glyph (matches palette.coral600).
+    let inkColor = NSColor(calibratedRed: 0.04, green: 0.04, blue: 0.04, alpha: 1.0)
 
     let promptArrow = NSBezierPath()
     promptArrow.move(to: NSPoint(x: promptRect.minX + 24, y: promptRect.midY))
@@ -121,8 +128,11 @@ func run() throws {
     inkColor.setFill()
     promptCursor.fill()
 
+    // Status dot — brass accent (#A87D32 ≈ palette.warning). Single
+    // chromatic note on an otherwise strictly monochrome industrial
+    // mark — the "caution paint" that says "powered on."
     let statusDot = NSBezierPath(ovalIn: NSRect(x: panelRect.maxX - 90, y: panelRect.minY + 56, width: 34, height: 34))
-    NSColor(calibratedRed: 1.0, green: 0.77, blue: 0.32, alpha: 1.0).setFill()
+    NSColor(calibratedRed: 0.659, green: 0.490, blue: 0.196, alpha: 1.0).setFill()
     statusDot.fill()
 
     image.unlockFocus()

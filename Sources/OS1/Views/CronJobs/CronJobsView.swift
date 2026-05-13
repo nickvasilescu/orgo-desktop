@@ -336,7 +336,7 @@ private struct CronJobCardRow: View {
                         CronStatusBadge(job: job)
 
                         if let model = job.displayModel {
-                            HermesBadge(text: model, tint: .orange)
+                            HermesBadge(text: model, tint: .os1Warning)
                         }
                     }
                 }
@@ -427,7 +427,7 @@ private struct CronJobDetailView: View {
                                     ForEach(job.skills, id: \.self) { skill in
                                         HermesBadge(
                                             text: skill,
-                                            tint: .accentColor,
+                                            tint: .os1OnCreamPrimary,
                                             isMonospaced: true
                                         )
                                     }
@@ -486,7 +486,7 @@ private struct CronJobDetailView: View {
                         CronStatusBadge(job: job)
 
                         if let model = job.displayModel {
-                            HermesBadge(text: model, tint: .orange)
+                            HermesBadge(text: model, tint: .os1Warning)
                         }
                     }
                 }
@@ -1099,13 +1099,13 @@ private struct CronStatusBadge: View {
     private var tint: Color {
         switch job.state {
         case .running:
-            return .blue
+            return .os1Info
         case .paused:
-            return .orange
+            return .os1Warning
         case .failed, .error:
-            return .red
+            return .os1Danger
         case .scheduled, .other:
-            return .green
+            return .os1Success
         }
     }
 }

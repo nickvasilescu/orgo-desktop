@@ -52,7 +52,7 @@ struct OpenRouterOAuthServiceTests {
         // Scheme/host/path must match what Info.plist registers and
         // what handleCallback(_:) checks; a divergence would silently
         // drop redirects on the floor.
-        #expect(callback.scheme == "os1")
+        #expect(callback.scheme == "orgo")
         #expect(callback.host == "oauth")
         #expect(callback.path == "/openrouter")
     }
@@ -66,7 +66,7 @@ struct OpenRouterOAuthServiceTests {
         let irrelevant = URL(string: "https://example.com")!
         #expect(service.handleCallback(irrelevant) == false)
 
-        let wrongHost = URL(string: "os1://other/path")!
+        let wrongHost = URL(string: "orgo://other/path")!
         #expect(service.handleCallback(wrongHost) == false)
     }
 
@@ -77,7 +77,7 @@ struct OpenRouterOAuthServiceTests {
         // URL, drop it silently rather than letting another handler
         // dispatch on a stale code).
         let service = OpenRouterOAuthService()
-        let validShape = URL(string: "os1://oauth/openrouter?code=abc")!
+        let validShape = URL(string: "orgo://oauth/openrouter?code=abc")!
         #expect(service.handleCallback(validShape) == true)
     }
 }

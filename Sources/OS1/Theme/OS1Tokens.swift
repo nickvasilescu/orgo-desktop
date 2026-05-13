@@ -41,6 +41,15 @@ extension Color {
 
     static var os1IconWarm: Color         { _palette.iconWarm }
     static var os1IconTan: Color          { _palette.iconTan }
+
+    // Industrial status accents. Use these in place of bare `.red` /
+    // `.orange` / `.green` / `.blue` so badge tints stay on-theme.
+    static var os1Warning: Color          { _palette.warning }
+    static var os1Danger: Color           { _palette.danger }
+    static var os1Success: Color          { _palette.success }
+    /// Info / neutral status — graphite that reads as neutral
+    /// information without leaning warm/cold.
+    static var os1Info: Color             { _palette.onCreamSecondary }
 }
 
 extension Font {
@@ -86,4 +95,9 @@ extension ShapeStyle where Self == Color {
 
     static var os1IconWarm: Color         { .os1IconWarm }
     static var os1IconTan: Color          { .os1IconTan }
+
+    static var os1Warning: Color          { .os1Warning }
+    static var os1Danger: Color           { .os1Danger }
+    static var os1Success: Color          { .os1Success }
+    static var os1Info: Color             { .os1Info }
 }

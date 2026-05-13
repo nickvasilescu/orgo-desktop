@@ -161,37 +161,37 @@ struct TerminalThemePreference: Codable, Equatable {
         quickPresets.first(where: { $0.style == style })
     }
 
-    /// The signature OS1 terminal — coral surface with cream text,
-    /// ANSI palette tuned to warm-leaning accents (coral red, sage
-    /// green, warm gold, soft warm blue). Uses `coral600` (the
-    /// palette's deepest coral) so the terminal stays in the same
-    /// hue family as the app surface instead of dropping into a
-    /// muddy terracotta brown.
+    /// The signature Orgo Desktop terminal — charcoal surface with
+    /// off-white text, ANSI palette desaturated into an industrial
+    /// "faded blueprint" feel (oxblood red, patina green, brass yellow,
+    /// steel blue, dim violet, verdigris cyan). Backed by
+    /// `palette.coral` (`#1A1A1A`) so the terminal sits in the same
+    /// hue family as the app's hero surface.
     private static let os1Preset = TerminalThemePreset(
         style: .os1,
-        name: "OS1",
-        summary: "Coral surface with cream text and warm ANSI accents — the canonical OS1 terminal.",
-        backgroundColor: TerminalThemeColor(hex: 0xA84832),  // matches palette.coral600
-        foregroundColor: TerminalThemeColor(hex: 0xF5EBE0),  // warm cream
+        name: "Orgo Desktop",
+        summary: "Charcoal surface with off-white text and desaturated industrial ANSI accents — the canonical Orgo Desktop terminal.",
+        backgroundColor: TerminalThemeColor(hex: 0x1A1A1A),  // matches palette.coral (charcoal hero)
+        foregroundColor: TerminalThemeColor(hex: 0xE6E6E6),  // off-white
         ansiPalette: palette([
-            // Standard 0–7
-            0x2A1810,  // black — deep warm brown
-            0xE6745A,  // red — bright coral (the brand color, lifted for legibility on terracotta)
-            0x9CC089,  // green — warm sage
-            0xE6CB94,  // yellow — warm gold
-            0x9DBED9,  // blue — soft warm blue
-            0xC4A4DC,  // magenta — warm purple
-            0x9ACECE,  // cyan — warm teal
-            0xF0E5D4,  // white — cream
-            // Bright 8–15
-            0x4A2820,  // bright black — lighter cocoa
-            0xF08C7A,  // bright red — softer coral
-            0xB8D5A8,  // bright green
-            0xF2DBA8,  // bright yellow
-            0xB6CFE5,  // bright blue
-            0xD3BBE6,  // bright magenta
-            0xB8DBDB,  // bright cyan
-            0xFFFAF0   // bright white
+            // Standard 0–7 — desaturated industrial primaries
+            0x0A0A0A,  // black — deepest charcoal
+            0x8B2C2C,  // red — oxblood / rust
+            0x4A6B5C,  // green — patina
+            0xA87D32,  // yellow — brass / caution paint
+            0x3D5A75,  // blue — steel
+            0x6E4F75,  // magenta — dim violet
+            0x4F7575,  // cyan — verdigris
+            0xD8D8D8,  // white — paper
+            // Bright 8–15 — lifted variants for legibility
+            0x3B3B3B,  // bright black — graphite
+            0xA33838,  // bright red — lifted oxblood
+            0x5E8270,  // bright green — lifted patina
+            0xC09446,  // bright yellow — lifted brass
+            0x56789B,  // bright blue — lifted steel
+            0x896890,  // bright magenta — lifted violet
+            0x6C9494,  // bright cyan — lifted verdigris
+            0xF4F2EE   // bright white — paper-white
         ])
     )
 

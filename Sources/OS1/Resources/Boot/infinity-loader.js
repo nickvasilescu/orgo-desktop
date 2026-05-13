@@ -7,11 +7,15 @@
 
 import * as THREE from './three.module.min.js';
 
+// Names retained for parity with the OS-1 port; values updated to the
+// Orgo Desktop palette (charcoal hero on paper-white). Only
+// `colors.white` is referenced in the active animation paths; the
+// charcoal entries are kept as documented constants.
 const colors = {
-  coral600: 0xbc5a42,
-  coral500: 0xd1684e,
-  coral400: 0xd87660,
-  coral300: 0xe6ad86,
+  coral600: 0x0a0a0a,
+  coral500: 0x222222,
+  coral400: 0x2e2e2e,
+  coral300: 0x454545,
   white: 0xffffff,
 };
 

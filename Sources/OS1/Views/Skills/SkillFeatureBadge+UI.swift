@@ -4,11 +4,11 @@ extension SkillFeatureBadge {
     var color: Color {
         switch self {
         case .references:
-            return .blue
+            return .os1Info
         case .scripts:
-            return .green
+            return .os1Success
         case .templates:
-            return .orange
+            return .os1Warning
         }
     }
 }

@@ -202,7 +202,7 @@ final class ProvidersViewModel: ObservableObject {
         }
     }
 
-    /// Forwarded by `OS1App.onOpenURL` for `os1://oauth/...` URLs.
+    /// Forwarded by `OS1App.onOpenURL` for `orgo://oauth/...` URLs.
     /// Consumed silently if no auth is in flight.
     func handleOAuthCallback(_ url: URL) {
         oauthService.handleCallback(url)

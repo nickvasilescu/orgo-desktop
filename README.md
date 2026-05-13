@@ -1,14 +1,16 @@
-# OS1
+# Orgo Desktop
 
-> **Element Software** · OS¹ · Computer Use
+> **Orgo** · Desktop · Computer Use
 
 A native macOS interface for an AI agent that lives in a cloud computer.
-Inspired by *Her* (2013): warm coral on cream, thin type, calm motion.
+A paper-white industrial re-skin of the upstream OS1 codebase: charcoal
+hero surface on a paper-white desk, brushed-metal app icon, monochrome
+ANSI terminal palette, realtime voice disabled for a leaner footprint.
 
 Provision a cloud computer, hand it to the agent, and stay in one
 focused workspace: sessions, kanban, files, skills, cron jobs, and a
 real terminal. The infrastructure is Orgo; the agent on it is Hermes.
-The product you touch is OS1.
+The product you touch is Orgo Desktop.
 
 ## What you get
 

@@ -1022,16 +1022,17 @@ private struct HermesFlowLineItem {
     let index: Int
 }
 
-// MARK: - OS1 brand lockup
+// MARK: - Orgo Desktop brand lockup
 
-/// The "ElementSoftware® / OS¹ · COMPUTER USE" lockup from OS-1's StartScene.
+/// The "Orgo / DESKTOP · COMPUTER USE" lockup — Orgo Desktop's
+/// industrial rebrand of the original OS-1 StartScene brand mark.
 /// Use top-left of shell windows. Renders inline with no fixed positioning.
 struct OS1BrandLockup: View {
     @Environment(\.os1Theme) private var theme
 
-    /// `.onCoral` for placement on the coral OS1 surface (the default,
-    /// since the app window IS coral), `.onCream` for the rare cases
-    /// where the lockup sits on the cream/beige off-app desk.
+    /// `.onCoral` for placement on the charcoal hero surface (the
+    /// default, since the app window's chrome IS charcoal), `.onCream`
+    /// for the rare cases where the lockup sits on the paper-white desk.
     enum Surface {
         case onCream
         case onCoral
@@ -1048,26 +1049,15 @@ struct OS1BrandLockup: View {
 
     private var wordmark: some View {
         HStack(spacing: 0) {
-            Text("Element")
-                .font(.custom("Helvetica-BoldOblique", size: 18))
-            Text("Software")
-                .font(.custom("Helvetica-Oblique", size: 18))
-            Text("®")
-                .font(.custom("Helvetica-Bold", size: 7))
-                .baselineOffset(8)
-                .padding(.leading, 1)
+            Text("Orgo")
+                .font(.custom("Helvetica-Bold", size: 18))
         }
         .foregroundStyle(primaryColor)
     }
 
     private var descriptor: some View {
         HStack(spacing: 6) {
-            HStack(spacing: 1) {
-                Text("OS")
-                Text("1")
-                    .font(.custom("Helvetica-Bold", size: 5))
-                    .baselineOffset(4)
-            }
+            Text("DESKTOP")
             Rectangle()
                 .fill(secondaryColor)
                 .frame(width: 1, height: 9)

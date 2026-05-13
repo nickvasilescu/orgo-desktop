@@ -5,17 +5,17 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>OS1</string>
+    <string>Orgo Desktop</string>
     <key>CFBundleExecutable</key>
     <string>OS1</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
-    <string>com.elementsoftware.os1</string>
+    <string>ai.orgo.desktop</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>OS1</string>
+    <string>Orgo Desktop</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -29,11 +29,11 @@
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSHumanReadableCopyright</key>
-    <string>Element Software · powered by Orgo, Inc. and Hermes Desktop contributors</string>
+    <string>Orgo Desktop · powered by Orgo, Inc. and Hermes Desktop contributors</string>
     <key>NSSupportsAutomaticGraphicsSwitching</key>
     <true/>
     <key>NSMicrophoneUsageDescription</key>
-    <string>OS1 uses the microphone for Realtime voice mode.</string>
+    <string>Orgo Desktop uses the microphone for Realtime voice mode.</string>
     <key>NSAppTransportSecurity</key>
     <dict>
         <key>NSAllowsLocalNetworking</key>
@@ -45,10 +45,10 @@
     <array>
         <dict>
             <key>CFBundleURLName</key>
-            <string>com.elementsoftware.os1.oauth</string>
+            <string>ai.orgo.desktop.oauth</string>
             <key>CFBundleURLSchemes</key>
             <array>
-                <string>os1</string>
+                <string>orgo</string>
             </array>
         </dict>
     </array>

@@ -173,7 +173,7 @@ struct KanbanView: View {
         }
         .buttonStyle(.os1Secondary)
         .controlSize(.small)
-        .tint(hasAdvancedFilters ? .accentColor : nil)
+        .tint(hasAdvancedFilters ? .os1OnCreamPrimary : nil)
     }
 
     private func menuLabel(_ text: String, isSelected: Bool, shouldLocalize: Bool = true) -> some View {
@@ -646,7 +646,7 @@ private struct KanbanTaskCard: View {
 
                     Spacer(minLength: 8)
 
-                    HermesBadge(text: task.priorityLabel, tint: task.priority == 0 ? .secondary : .orange, isMonospaced: true)
+                    HermesBadge(text: task.priorityLabel, tint: task.priority == 0 ? .secondary : .os1Warning, isMonospaced: true)
                 }
 
                 if let body = task.trimmedBody {
@@ -659,7 +659,7 @@ private struct KanbanTaskCard: View {
 
                 HermesWrappingFlowLayout(horizontalSpacing: 6, verticalSpacing: 6) {
                     if let assignee = task.assignee {
-                        HermesBadge(text: "@\(assignee)", tint: .accentColor, isMonospaced: true)
+                        HermesBadge(text: "@\(assignee)", tint: .os1OnCreamPrimary, isMonospaced: true)
                     }
 
                     if let tenant = task.tenant {
@@ -671,7 +671,7 @@ private struct KanbanTaskCard: View {
                     }
 
                     if let progress = task.progressLabel {
-                        HermesBadge(text: progress, tint: .green, isMonospaced: true)
+                        HermesBadge(text: progress, tint: .os1Success, isMonospaced: true)
                     }
 
                     if !task.parentIDs.isEmpty {
@@ -969,7 +969,7 @@ private struct KanbanTaskDetailView: View {
 
                     HStack(spacing: 8) {
                         HermesBadge(text: task.status.displayTitle, tint: KanbanColors.tint(for: task.status))
-                        HermesBadge(text: task.priorityLabel, tint: task.priority == 0 ? .secondary : .orange, isMonospaced: true)
+                        HermesBadge(text: task.priorityLabel, tint: task.priority == 0 ? .secondary : .os1Warning, isMonospaced: true)
                     }
                 }
 
@@ -1097,7 +1097,7 @@ private struct KanbanTaskDetailView: View {
 
                 HermesWrappingFlowLayout(horizontalSpacing: 8, verticalSpacing: 8) {
                     ForEach(task.skills, id: \.self) { skill in
-                        HermesBadge(text: skill, tint: .accentColor, isMonospaced: true)
+                        HermesBadge(text: skill, tint: .os1OnCreamPrimary, isMonospaced: true)
                     }
                 }
             }
@@ -1586,7 +1586,7 @@ private struct KanbanRunRow: View {
                     HermesBadge(text: run.resolvedOutcome, tint: run.endedAt == nil ? .orange : .secondary)
 
                     if let profile = run.profile {
-                        HermesBadge(text: "@\(profile)", tint: .accentColor, isMonospaced: true)
+                        HermesBadge(text: "@\(profile)", tint: .os1OnCreamPrimary, isMonospaced: true)
                     }
                 }
 

@@ -675,7 +675,7 @@ final class CronBrowserService: @unchecked Sendable {
                     "deliver": delivery,
                     "origin": {
                         "kind": "desktop",
-                        "label": "OS1",
+                        "label": "Orgo Desktop",
                     },
                 }
                 jobs.append(job)

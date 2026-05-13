@@ -18,7 +18,7 @@ struct AppPaths {
             for: .applicationSupportDirectory,
             in: .userDomainMask
         ).first ?? URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
-        let appSupport = baseSupport.appendingPathComponent("OS1", isDirectory: true)
+        let appSupport = baseSupport.appendingPathComponent("Orgo Desktop", isDirectory: true)
 
         let controlDirectory = URL(
             fileURLWithPath: "/tmp/hd-\(getuid())",

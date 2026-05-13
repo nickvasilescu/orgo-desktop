@@ -370,7 +370,7 @@ private struct WorkspaceFileCardRow: View {
                                 .lineLimit(1)
 
                             if isDirty {
-                                HermesBadge(text: "Unsaved", tint: .orange)
+                                HermesBadge(text: "Unsaved", tint: .os1Warning)
                             }
                         }
 
@@ -480,7 +480,7 @@ private struct WorkspaceFileEditorPane: View {
                     Spacer(minLength: 12)
 
                     if isDirty {
-                        HermesBadge(text: "Unsaved", tint: .orange)
+                        HermesBadge(text: "Unsaved", tint: .os1Warning)
                     } else if let lastSavedAt = document?.lastSavedAt {
                         Text(L10n.string("Saved %@", DateFormatters.relativeFormatter().localizedString(for: lastSavedAt, relativeTo: .now)))
                             .font(.os1SmallCaps)

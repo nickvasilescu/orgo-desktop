@@ -49,17 +49,17 @@ struct OS1HSplitView<Primary: View, Detail: View>: NSViewRepresentable {
     }
 }
 
-/// NSSplitView subclass that paints the divider with a warm tan tint
+/// NSSplitView subclass that paints the divider with a graphite tint
 /// instead of the system cool-grey. The fill is subtle — about 22 %
-/// alpha — so the handle is visible but doesn't read as a hard line on
-/// coral. Shared by OS1HSplitView (root) and HermesPersistentHSplitView
-/// (per-section split panels) so dividers stay consistent.
+/// alpha — so the handle is visible on the charcoal hero without
+/// reading as a hard line. Shared by OS1HSplitView (root) and
+/// HermesPersistentHSplitView (per-section split panels).
 final class OS1WarmDividerSplitView: NSSplitView {
     override func drawDivider(in rect: NSRect) {
         NSColor(
-            deviceRed: 180.0 / 255.0,
-            green: 145.0 / 255.0,
-            blue: 120.0 / 255.0,
+            deviceRed: 122.0 / 255.0,
+            green: 122.0 / 255.0,
+            blue: 122.0 / 255.0,
             alpha: 0.22
         ).setFill()
         rect.fill()

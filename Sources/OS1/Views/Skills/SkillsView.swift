@@ -386,7 +386,7 @@ private extension SkillSummary {
                 SkillPreviewBadge(
                     id: "tag-\(tag)",
                     text: tag,
-                    tint: .accentColor
+                    tint: .os1OnCreamPrimary
                 )
             )
         }

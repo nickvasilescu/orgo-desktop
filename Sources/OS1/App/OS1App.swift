@@ -13,7 +13,7 @@ struct OS1App: App {
     }
 
     var body: some Scene {
-        WindowGroup("OS1") {
+        WindowGroup("Orgo Desktop") {
             BootGate {
                 RootView()
                     .environmentObject(appState)
@@ -25,7 +25,7 @@ struct OS1App: App {
             .frame(minWidth: 940, minHeight: 520)
             .onOpenURL { url in
                 // Provider OAuth callbacks (today: OpenRouter PKCE)
-                // come back as os1://oauth/<provider>. The Providers
+                // come back as orgo://oauth/<provider>. The Providers
                 // view-model owns the in-flight verifier; route to it
                 // first and let it decide whether to consume the URL.
                 appState.providersViewModel.handleOAuthCallback(url)

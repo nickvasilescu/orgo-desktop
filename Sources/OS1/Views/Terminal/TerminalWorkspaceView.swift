@@ -147,7 +147,7 @@ private struct TerminalTabChip: View {
                                 .lineLimit(1)
 
                             if !isCurrentWorkspace {
-                                HermesBadge(text: "Other Profile", tint: .orange)
+                                HermesBadge(text: "Other Profile", tint: .os1Warning)
                             }
                         }
 
@@ -370,7 +370,7 @@ private struct TerminalAppearanceEditor: View {
         case .system:
             return "System"
         case .os1:
-            return "OS1"
+            return "Orgo Desktop"
         case .graphite:
             return "Graphite"
         case .evergreen:

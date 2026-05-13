@@ -215,9 +215,9 @@ private struct DoctorCheckCard: View {
     private var severityColor: Color {
         switch check.severity {
         case .unknown: return theme.palette.onCoralMuted
-        case .ok: return Color(red: 0.40, green: 0.78, blue: 0.50)   // muted green that reads on coral
-        case .warn: return Color(red: 0.96, green: 0.70, blue: 0.30) // amber
-        case .error: return Color(red: 0.93, green: 0.46, blue: 0.40) // red-coral
+        case .ok:      return theme.palette.success  // industrial patina
+        case .warn:    return theme.palette.warning  // industrial brass
+        case .error:   return theme.palette.danger   // industrial oxblood
         }
     }
 

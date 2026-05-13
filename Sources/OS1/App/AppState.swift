@@ -98,8 +98,12 @@ final class AppState: ObservableObject {
     @Published var pendingSectionSelection: AppSection?
     @Published var showDiscardChangesAlert = false
     @Published var pendingNewConnectionEditorRequestID: UUID?
-    @Published var isRealtimeVoiceEnabled = true
-    @Published var realtimeVoiceStatus = "starting"
+    // Realtime voice is disabled in the Orgo Desktop customer build.
+    // The WKWebView + WebRTC stack accumulated multi-GB of RSS over
+    // long-running sessions; until that's fixed upstream we keep the
+    // feature off and the surface invisible.
+    @Published var isRealtimeVoiceEnabled = false
+    @Published var realtimeVoiceStatus = "off"
 
     let connectionStore: ConnectionStore
     let sshTransport: SSHTransport
@@ -482,10 +486,10 @@ final class AppState: ObservableObject {
         setStatusMessage(L10n.string("New Terminal tab opened"))
     }
 
-    func toggleRealtimeVoiceMode() {
-        isRealtimeVoiceEnabled.toggle()
-        realtimeVoiceStatus = isRealtimeVoiceEnabled ? "starting" : "off"
-    }
+    // No-op in Orgo Desktop. The feature is permanently disabled in
+    // this build so the WebRTC WKWebView never spins up. Kept as a
+    // method so upstream cherry-picks don't break.
+    func toggleRealtimeVoiceMode() {}
 
     func updateRealtimeVoiceStatus(_ status: String) {
         realtimeVoiceStatus = status

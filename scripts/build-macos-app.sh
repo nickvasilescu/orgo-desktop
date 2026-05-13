@@ -3,9 +3,10 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APP_NAME="OS1"
-APP_DISPLAY_NAME="OS1"
-BUNDLE_PATH="$ROOT_DIR/dist/${APP_NAME}.app"
+APP_NAME="OS1"                    # SwiftPM target + CFBundleExecutable name (unchanged from upstream)
+APP_DISPLAY_NAME="Orgo Desktop"   # User-facing name in build logs
+BUNDLE_BASENAME="Orgo Desktop"    # The .app directory name on disk
+BUNDLE_PATH="$ROOT_DIR/dist/${BUNDLE_BASENAME}.app"
 CONTENTS_PATH="$BUNDLE_PATH/Contents"
 MACOS_PATH="$CONTENTS_PATH/MacOS"
 RESOURCES_PATH="$CONTENTS_PATH/Resources"

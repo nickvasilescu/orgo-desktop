@@ -335,11 +335,11 @@ private struct SessionSummaryPanel: View {
 
                     HStack(spacing: 8) {
                         if let model = session.displayModel {
-                            HermesBadge(text: model, tint: .orange)
+                            HermesBadge(text: model, tint: .os1Warning)
                         }
 
                         if let count = session.messageCount {
-                            HermesBadge(text: L10n.string("%@ messages", "\(count)"), tint: .accentColor)
+                            HermesBadge(text: L10n.string("%@ messages", "\(count)"), tint: .os1OnCreamPrimary)
                         }
 
                         Button(action: onDelete) {
@@ -835,7 +835,7 @@ private struct PendingSessionTurnView: View {
                     title: "You",
                     icon: "person.crop.circle.fill",
                     content: turn.prompt,
-                    tint: .green
+                    tint: .os1Success
                 )
             }
 
@@ -850,7 +850,7 @@ private struct PendingSessionTurnView: View {
                                 .font(.subheadline.weight(.semibold))
 
                             if turn.autoApproveCommands {
-                                HermesBadge(text: "Auto-approve", tint: .orange)
+                                HermesBadge(text: "Auto-approve", tint: .os1Warning)
                             }
                         }
                     }
@@ -957,11 +957,11 @@ private struct ConversationMessageCard: View {
     private var roleTint: Color {
         switch message.role {
         case .assistant:
-            return .blue
+            return .os1Info
         case .user:
-            return .cyan
+            return .os1OnCreamPrimary
         case .system:
-            return .orange
+            return .os1Warning
         case .event, .custom:
             return .secondary
         }
@@ -1095,9 +1095,9 @@ private struct ToolMessageCard: View {
     private var statusTint: Color {
         switch summary?.statusKind {
         case .success:
-            return Color(red: 0.0, green: 0.58, blue: 0.22)
+            return .os1Success
         case .failure:
-            return .red
+            return .os1Danger
         case .neutral, .none:
             return .secondary
         }

@@ -6,7 +6,7 @@ final class RealtimeVoiceSessionServer: ObservableObject, @unchecked Sendable {
     @Published private(set) var statusText: String = "Stopped"
     @Published private(set) var lastError: String?
 
-    private let queue = DispatchQueue(label: "com.elementsoftware.os1.realtime-voice")
+    private let queue = DispatchQueue(label: "ai.orgo.desktop.realtime-voice")
     private var listener: NWListener?
     private var apiKey: String?
     private let orgoMCPBridge: RealtimeOrgoMCPBridge

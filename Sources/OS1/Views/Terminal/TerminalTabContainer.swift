@@ -15,7 +15,7 @@ struct TerminalTabContainer: View {
                             .font(.headline)
 
                         if isDifferentFromActiveWorkspace {
-                            HermesBadge(text: "Other Profile", tint: .orange)
+                            HermesBadge(text: "Other Profile", tint: .os1Warning)
                         }
                     }
 

@@ -41,9 +41,6 @@ struct RootView: View {
                 .clipped()
         }
         .background(theme.palette.coral)
-        .overlay(alignment: .topLeading) {
-            realtimeVoiceRuntime
-        }
         .overlay(alignment: .bottom) {
             if let statusMessage = appState.statusMessage {
                 Text(statusMessage)
@@ -71,29 +68,6 @@ struct RootView: View {
             }
         } message: {
             Text(L10n.string("USER.md, MEMORY.md, or SOUL.md has unsaved edits."))
-        }
-    }
-
-    private var activeOrgoComputerID: String? {
-        guard case .orgo(let config) = appState.activeConnection?.transport else { return nil }
-        let trimmed = config.computerId.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? nil : trimmed
-    }
-
-    @ViewBuilder
-    private var realtimeVoiceRuntime: some View {
-        if appState.isRealtimeVoiceEnabled && bootAnimationFinished {
-            RealtimeVoiceRuntimeView(
-                orgoAPIKey: appState.orgoCredentialStore.loadAPIKey(),
-                orgoDefaultComputerID: activeOrgoComputerID
-            ) { status in
-                appState.updateRealtimeVoiceStatus(status)
-            }
-            .id(activeOrgoComputerID ?? "no-active-orgo-computer")
-            .frame(width: 1, height: 1)
-            .opacity(0.01)
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
         }
     }
 
@@ -126,78 +100,7 @@ struct RootView: View {
                 }
                 .padding(.bottom, 18)
             }
-
-            voiceModeButton
-                .padding(.horizontal, 10)
-                .padding(.bottom, 14)
         }
-    }
-
-    private var voiceModeButton: some View {
-        Button {
-            appState.toggleRealtimeVoiceMode()
-        } label: {
-            HStack(spacing: 10) {
-                Image(systemName: appState.isRealtimeVoiceEnabled ? "mic.fill" : "mic.slash")
-                    .font(.system(size: 13, weight: appState.isRealtimeVoiceEnabled ? .semibold : .regular))
-                    .frame(width: 18)
-                Text(L10n.string("Voice"))
-                    .os1Style(theme.typography.body)
-                Spacer(minLength: 0)
-                Text(voiceStatusLabel)
-                    .os1Style(theme.typography.smallCaps)
-                    .lineLimit(1)
-                Circle()
-                    .fill(voiceStatusColor)
-                    .frame(width: 7, height: 7)
-            }
-            .foregroundStyle(appState.isRealtimeVoiceEnabled
-                             ? theme.palette.onCoralPrimary
-                             : theme.palette.onCoralSecondary)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 9)
-            .background(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(appState.isRealtimeVoiceEnabled ? theme.palette.glassFill : Color.clear)
-            )
-            .overlay {
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .strokeBorder(theme.palette.glassBorder, lineWidth: appState.isRealtimeVoiceEnabled ? 1 : 0)
-            }
-        }
-        .buttonStyle(.plain)
-    }
-
-    private var voiceStatusLabel: String {
-        guard appState.isRealtimeVoiceEnabled else { return "OFF" }
-        guard bootAnimationFinished else { return "..." }
-        let status = appState.realtimeVoiceStatus.lowercased()
-        if status.contains("listening") || status.contains("connected") {
-            return "ON"
-        }
-        if status.contains("error") || status.contains("failed") || status.contains("missing") {
-            return "ERR"
-        }
-        if status.contains("idle") || status.contains("stopped") || status.contains("off") {
-            return "..."
-        }
-        if status.contains("requesting") || status.contains("starting") || status.contains("ready") || status.contains("connecting") {
-            return "..."
-        }
-        return "..."
-    }
-
-    private var voiceStatusColor: Color {
-        guard appState.isRealtimeVoiceEnabled else { return theme.palette.onCoralMuted }
-        guard bootAnimationFinished else { return theme.palette.warning }
-        let status = appState.realtimeVoiceStatus.lowercased()
-        if status.contains("error") || status.contains("failed") || status.contains("missing") {
-            return theme.palette.danger
-        }
-        if status.contains("listening") || status.contains("connected") {
-            return theme.palette.success
-        }
-        return theme.palette.warning
     }
 
     private func sectionRow(_ section: AppSection) -> some View {

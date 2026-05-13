@@ -114,7 +114,7 @@ struct SkillDetailView: View {
 
                             HermesBadge(
                                 text: detail.sourceLabel,
-                                tint: detail.source.isLocal ? .accentColor : .secondary
+                                tint: detail.source.isLocal ? .os1OnCreamPrimary : .secondary
                             )
                         }
 

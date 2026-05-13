@@ -328,13 +328,16 @@ struct UsageView: View {
     }
 
     private var profileBreakdownColors: [Color] {
+        // Six distinguishable grayscale shades for the profile-breakdown
+        // chart. Spread from near-black to light gray so segments remain
+        // legible on the paper-white background.
         [
-            Color(red: 0.84, green: 0.33, blue: 0.27),
-            Color(red: 0.91, green: 0.66, blue: 0.24),
-            Color(red: 0.30, green: 0.58, blue: 0.85),
-            Color(red: 0.30, green: 0.68, blue: 0.47),
-            Color(red: 0.56, green: 0.42, blue: 0.79),
-            Color(red: 0.80, green: 0.43, blue: 0.60)
+            Color(hex: 0x1A1A1A),
+            Color(hex: 0x3B3B3B),
+            Color(hex: 0x5A5A5A),
+            Color(hex: 0x787878),
+            Color(hex: 0x9A9A9A),
+            Color(hex: 0xB8B8B8)
         ]
     }
 
@@ -638,7 +641,7 @@ private struct UsageMetricCard: View {
     private var borderTint: Color {
         switch title {
         case "Output Tokens":
-            return Color(red: 0.78, green: 0.67, blue: 0.18)
+            return .os1Warning
         default:
             return tint
         }
@@ -741,7 +744,7 @@ private struct UsageProfileLegendRow: View {
                         .lineLimit(1)
 
                     if profile.isActiveProfile {
-                        HermesBadge(text: "Active", tint: .accentColor)
+                        HermesBadge(text: "Active", tint: .os1OnCreamPrimary)
                     }
                 }
 

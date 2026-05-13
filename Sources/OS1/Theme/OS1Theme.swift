@@ -2,24 +2,37 @@ import SwiftUI
 
 // MARK: - Color tokens
 
-/// Semantic color tokens for the OS1 / Element Software design system.
+/// Semantic color tokens for the Orgo Desktop design system.
 ///
-/// Tokens are derived from `OS-1`'s canonical CSS variables. SwiftUI views
-/// should reference these by role (`palette.surface`) rather than raw hex,
-/// so swapping individual values doesn't ripple across the app.
+/// Token NAMES are inherited from the upstream OS1 design system
+/// (coral/cream) — they're referenced in dozens of views and renaming
+/// would ripple everywhere. The VALUES are Orgo Desktop's paper-white
+/// industrial palette: charcoal hero on paper-white background, with
+/// graphite chrome and three desaturated industrial-accent status
+/// colors.
+///
+/// Role mapping after the industrial repaint:
+///   • bgCream/bgBeige     → paper / slightly darker paper (was warm cream)
+///   • coral*              → charcoal hero family (was warm orange)
+///   • icon*               → graphite chrome (was warm tan)
+///   • onCoral*            → white-on-charcoal (unchanged structurally)
+///   • onCream*            → near-black-on-paper (was warm brown)
+///   • glass*              → white overlays on charcoal hero (unchanged)
+///   • darkOverlay         → black overlay for inset chips on charcoal
+///   • warning/danger/success → desaturated industrial accents
 struct OS1Palette: Sendable {
-    // Cream / beige — the desk-and-wall background
+    // Paper-white — the main background (was warm cream/beige)
     let bgCream: Color
     let bgBeige: Color
 
-    // Coral — the warm-orange family (the OS1 viewport color is the hero)
-    let coral: Color          // #c65a43 — the canonical viewport
-    let coral500: Color       // #c1553d
-    let coral400: Color       // #d87660
-    let coral300: Color       // #e6ad86
-    let coral600: Color       // #a84832 — deepest, hover/pressed
+    // Charcoal hero family — the bold dark surface (was coral viewport)
+    let coral: Color          // #1a1a1a — the canonical hero (charcoal)
+    let coral500: Color       // #222222 — slight variant
+    let coral400: Color       // #2e2e2e — lighter variant
+    let coral300: Color       // #454545 — lightest, for soft accents
+    let coral600: Color       // #0a0a0a — deepest, hover/pressed
 
-    // Warm tan icon family — for chrome on cream
+    // Graphite icon family — for chrome on paper (was warm tan)
     let iconStroke: Color
     let iconStrokeHover: Color
     let iconWarm: Color
@@ -27,65 +40,66 @@ struct OS1Palette: Sendable {
     let iconCoral: Color
     let iconPurple: Color
 
-    // On-coral text (the canonical OS1 text-on-viewport color)
+    // On-charcoal text (white reads on the charcoal hero surface)
     let onCoralPrimary: Color    // ~95% white
     let onCoralSecondary: Color  // ~70% white
     let onCoralMuted: Color      // ~50% white
 
-    // On-cream text (warm browns that read on the bg, not pure black)
+    // On-paper text (near-black that reads on paper bg)
     let onCreamPrimary: Color
     let onCreamSecondary: Color
     let onCreamMuted: Color
 
-    // Translucent overlays for glassy surfaces on coral
+    // Translucent overlays for glassy surfaces on the charcoal hero
     let glassFill: Color
     let glassBorder: Color
     let glassFillHover: Color
     let glassBorderHover: Color
 
-    // Subtle dark overlays for inset chips on coral
+    // Subtle dark overlays for inset chips on the charcoal hero
     let darkOverlay: Color
 
-    // Accent / status hints
+    // Accent / status hints — desaturated so they read on paper without
+    // breaking the strict monochrome feel
     let warning: Color
     let danger: Color
     let success: Color
 
     static let standard = OS1Palette(
-        bgCream: Color(hex: 0xD9C9AD),
-        bgBeige: Color(hex: 0xCFC0A6),
+        bgCream: Color(hex: 0xF4F2EE),
+        bgBeige: Color(hex: 0xE8E5DF),
 
-        coral:    Color(hex: 0xC65A43),
-        coral500: Color(hex: 0xC1553D),
-        coral400: Color(hex: 0xD87660),
-        coral300: Color(hex: 0xE6AD86),
-        coral600: Color(hex: 0xA84832),
+        coral:    Color(hex: 0x1A1A1A),
+        coral500: Color(hex: 0x222222),
+        coral400: Color(hex: 0x2E2E2E),
+        coral300: Color(hex: 0x454545),
+        coral600: Color(hex: 0x0A0A0A),
 
-        iconStroke:      Color(red: 160/255, green: 130/255, blue: 110/255, opacity: 0.90),
-        iconStrokeHover: Color(red: 140/255, green: 100/255, blue:  80/255, opacity: 1.00),
-        iconWarm:        Color(red: 180/255, green: 145/255, blue: 120/255, opacity: 0.85),
-        iconTan:         Color(red: 165/255, green: 135/255, blue: 115/255, opacity: 0.80),
-        iconCoral:       Color(hex: 0xC65A43),
-        iconPurple:      Color(red: 150/255, green: 120/255, blue: 180/255, opacity: 0.85),
+        iconStroke:      Color(red: 122/255, green: 122/255, blue: 122/255, opacity: 0.90),
+        iconStrokeHover: Color(red:  59/255, green:  59/255, blue:  59/255, opacity: 1.00),
+        iconWarm:        Color(red: 154/255, green: 154/255, blue: 154/255, opacity: 0.85),
+        iconTan:         Color(red: 136/255, green: 136/255, blue: 136/255, opacity: 0.80),
+        iconCoral:       Color(hex: 0x1A1A1A),
+        iconPurple:      Color(red: 110/255, green: 110/255, blue: 110/255, opacity: 0.85),
 
         onCoralPrimary:   .white.opacity(0.95),
         onCoralSecondary: .white.opacity(0.70),
         onCoralMuted:     .white.opacity(0.50),
 
-        onCreamPrimary:   Color(red:  56/255, green:  40/255, blue:  30/255, opacity: 0.92),
-        onCreamSecondary: Color(red:  72/255, green:  56/255, blue:  44/255, opacity: 0.72),
-        onCreamMuted:     Color(red:  88/255, green:  72/255, blue:  60/255, opacity: 0.50),
+        onCreamPrimary:   Color(red:  26/255, green:  26/255, blue:  26/255, opacity: 0.92),
+        onCreamSecondary: Color(red:  59/255, green:  59/255, blue:  59/255, opacity: 0.78),
+        onCreamMuted:     Color(red: 102/255, green: 102/255, blue: 102/255, opacity: 0.55),
 
         glassFill:        .white.opacity(0.10),
         glassBorder:      .white.opacity(0.30),
         glassFillHover:   .white.opacity(0.20),
         glassBorderHover: .white.opacity(0.50),
 
-        darkOverlay:      Color(red:  40/255, green:  30/255, blue:  24/255, opacity: 0.18),
+        darkOverlay:      .black.opacity(0.22),
 
-        warning:          Color(hex: 0xE2A042),
-        danger:           Color(hex: 0xC65A43),  // re-uses the coral so errors blend into the palette
-        success:          Color(hex: 0x7BA88E)
+        warning:          Color(hex: 0xA87D32),  // brass / caution paint
+        danger:           Color(hex: 0x8B2C2C),  // oxblood / rust
+        success:          Color(hex: 0x4A6B5C)   // patina
     )
 }
 
@@ -115,9 +129,9 @@ struct OS1Typography: Sendable {
     let smallCaps: OS1FontStyle
     /// Status/console-style monospaced read-only text.
     let mono: OS1FontStyle
-    /// "Element Software" — italic Arial 800/400 wordmark.
+    /// "Orgo" — Arial 700 wordmark for the brand lockup.
     let brandLockupName: OS1FontStyle
-    /// "OS¹ · COMPUTER USE" — uppercase 8 px Arial 700 descriptor.
+    /// "DESKTOP · COMPUTER USE" — uppercase 8 px Arial 700 descriptor.
     let brandLockupDescriptor: OS1FontStyle
 
     static let standard = OS1Typography(

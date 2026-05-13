@@ -41,7 +41,7 @@ enum OpenRouterOAuthError: LocalizedError {
 ///   1. `beginAuth()` generates a fresh code_verifier (RFC 7636 §4.1) +
 ///      S256 code_challenge, builds the auth URL, opens it in the
 ///      user's default browser, and returns an awaiting Task.
-///   2. macOS hands the `os1://oauth/openrouter?code=…` redirect to
+///   2. macOS hands the `orgo://oauth/openrouter?code=…` redirect to
 ///      `OS1App` via `.onOpenURL`. AppState forwards it here through
 ///      `handleCallback(_:)`.
 ///   3. We POST to `https://openrouter.ai/api/v1/auth/keys` with the
@@ -52,7 +52,7 @@ enum OpenRouterOAuthError: LocalizedError {
 /// the first either completes or times out throws `.alreadyInProgress`.
 @MainActor
 final class OpenRouterOAuthService {
-    static let callbackScheme = "os1"
+    static let callbackScheme = "orgo"
     static let callbackHost = "oauth"
     static let callbackPath = "/openrouter"
     static let authBaseURL = URL(string: "https://openrouter.ai/auth")!
@@ -260,7 +260,7 @@ final class OpenRouterOAuthService {
 // MARK: - PKCE primitives
 
 extension OpenRouterOAuthService {
-    /// Builds a `os1://oauth/openrouter` callback URL — registered in
+    /// Builds an `orgo://oauth/openrouter` callback URL — registered in
     /// `Info.plist` under `CFBundleURLSchemes`.
     static func callbackURL() -> URL {
         var components = URLComponents()
